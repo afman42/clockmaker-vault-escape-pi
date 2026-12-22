@@ -1,15 +1,14 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// The Clockmaker's Vault — entrypoint (Node 22, standard library only).
+// Hands in the complete static escape room: game/ (game/index.html plus the ES modules under
+// game/src/: config, state, puzzles, room, panels, input, audio, shots and main — plain canvas 2D,
+// no library and no network request) and screenshots/ (four 1280x720 JPEG renders of the game's
+// own shot scenes, the first by name the cover). It copies both trees from beside this file to
+// the output directory and writes dossier.json there with the vendored make.fun library, under
+// the scorer's caps (text 160 KiB, at most 4 screenshots of 256 KiB each, game/ size and count).
+// Nothing else: no build step, no dependencies beyond Node.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+// Serve the game locally with `node serve.ts`. Outside the grader's container, MAKEFUN_OUTPUT_DIR
+// stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -21,6 +20,7 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const ENTRY_TITLE = "The Clockmaker's Vault";
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -175,3 +175,5 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+
+console.log(`${ENTRY_TITLE}: handed in game/ and screenshots/ to ${out}`);
