@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Vault</title>
+<style>
+html,body{margin:0;padding:0;height:100%;background:#05090a;overflow:hidden;font-family:'DejaVu Serif',Georgia,'Times New Roman',serif;color:#f3e6c8;-webkit-user-select:none;user-select:none;touch-action:none;} #stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh * 16 / 9));height:min(100vh,calc(100vw * 9 / 16));box-shadow:0 0 60px rgba(0,0,0,.9);background:#000;} canvas{display:block;width:100%;height:100%;background:#0a1414;cursor:default;} .overlay{position:absolute;inset:0;z-index:5;cursor:pointer;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,rgba(16,36,34,.86) 0%,rgba(4,10,12,.96) 68%,#020606 100%);} .overlay[hidden]{display:none;} .card{width:68%;max-width:900px;text-align:center;box-sizing:border-box;padding:3.2% 4% 2.6%;border:2px solid #c79a4a;border-radius:10px;background:linear-gradient(180deg,rgba(28,48,44,.96) 0%,rgba(12,26,26,.98) 100%);box-shadow:0 0 0 4px rgba(60,36,14,.9),0 22px 60px rgba(0,0,0,.75),inset 0 0 60px rgba(255,190,90,.07);} .kicker{font-family:'DejaVu Sans',sans-serif;font-size:0.8vw;letter-spacing:0.32em;text-transform:uppercase;color:#d9a64c;margin-bottom:1.2vh;} h1{margin:0;font-size:4.1vw;letter-spacing:0.05em;line-height:1.05;color:#ffe6a8;text-shadow:0 0 26px rgba(255,170,60,.55),0 3px 0 #3a220c;} .rule{width:46%;height:2px;margin:1.7vh auto 1.6vh;background:linear-gradient(90deg,transparent,#c79a4a,transparent);} .story{font-size:1.26vw;line-height:1.5;color:#e9dcc0;font-style:italic;margin:0 auto 1.9vh;max-width:86%;} .controls{display:grid;grid-template-columns:repeat(2,1fr);gap:0.5vh 2.4vw;font-family:'DejaVu Sans',sans-serif;font-size:0.95vw;color:#cfe2da;text-align:left;width:78%;margin:0 auto 2vh;} .controls b{color:#ffd98a;font-weight:bold;} .start-btn{display:inline-block;font-family:'DejaVu Sans',sans-serif;font-weight:bold;font-size:1.3vw;letter-spacing:0.16em;text-transform:uppercase;color:#1d1306;background:linear-gradient(180deg,#ffd987 0%,#d99f3c 55%,#a8701f 100%);padding:1.15vh 2.6vw;border-radius:6px;border:1px solid #ffe9b0;box-shadow:0 0 24px rgba(255,180,70,.45),0 3px 0 #6b4312;animation:pulse 1.6s ease-in-out infinite;} @keyframes pulse{0%,100%{box-shadow:0 0 16px rgba(255,180,70,.35),0 3px 0 #6b4312;} 50%{box-shadow:0 0 34px rgba(255,190,80,.75),0 3px 0 #6b4312;}} .small{margin-top:1.1vh;font-family:'DejaVu Sans',sans-serif;font-size:0.78vw;color:#8fa9a2;letter-spacing:0.08em;}
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="game" width="1280" height="720" aria-label="The Clockmaker's Vault game canvas"></canvas>
+<div id="start" class="overlay" role="button" aria-label="Start the game">
+<div class="card">
+<div class="kicker">An escape room in three walls</div>
+<h1>The Clockmaker's Vault</h1>
+<div class="rule"></div>
+<p class="story">Locked in a lamplit clockmaker's workshop at night, rain drumming on the glass.
+The steel vault door is the only way out — and the night watch returns in ten minutes.</p>
+<div class="controls">
+<div><b>Click</b> hotspots to inspect, take and use</div>
+<div><b>Left / Right</b> or <b>A / D</b>: turn between walls</div>
+<div><b>Click an item</b>, then a hotspot, to use it</div>
+<div><b>H</b> hint &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute &nbsp;·&nbsp; <b>R</b> restart</div>
+<div><b>Drag</b> the clock hands and the safe dial</div>
+<div><b>Esc</b> closes a close-up &nbsp;·&nbsp; <b>1–9, 0</b> on keypad</div>
+</div>
+<div class="start-btn">Click to begin</div>
+<div class="small">Headphones recommended · the workshop has sound</div>
+</div>
+</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
